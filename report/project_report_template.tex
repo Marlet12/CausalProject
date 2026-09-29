@@ -1,0 +1,324 @@
+% Compile with XeLaTeX (recommended): xelatex main.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Arimo} % Arial-compatible metric substitute available on most Linux systems
+\usepackage[a4paper,top=50mm,bottom=22mm,left=25mm,right=25mm,headheight=34mm,headsep=4mm,footskip=12mm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+\usepackage{ragged2e}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{amsmath}
+\usepackage{mwe} % Provides example-image-a/b for the usage examples below.
+
+\definecolor{artorgorange}{RGB}{238,110,0}
+\hypersetup{colorlinks=true,urlcolor=black,linkcolor=black,citecolor=black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.35em}
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.45}
+
+% -----------------------------------------------------------------------------
+% Editable project metadata
+% -----------------------------------------------------------------------------
+\newcommand{\CourseName}{Data Driven Diabetes Management}
+\newcommand{\ReportTitle}{[Title]}
+\newcommand{\GroupMembers}{[Group Member(s)]}
+\newcommand{\ProjectDate}{Bern, September 2026}
+\newcommand{\GroupName}{AI in Health and Nutrition}
+
+% -----------------------------------------------------------------------------
+% ARTORG + AIHN co-branding lockups
+% Source files used directly:
+%   ARTORG-Logo.png
+%   AIHN-Logo-Name.png
+% trim = left bottom right top.
+% Separator = black!20 (20% black / #CCCCCC on white).
+% -----------------------------------------------------------------------------
+\newcommand{\LogoLockup}{%
+  \begin{tikzpicture}[baseline=(current bounding box.center)]
+    \node[inner sep=0pt,anchor=west] (artorglogo) at (0,0) {%
+      \includegraphics[
+        height=28mm,
+        trim=10.92mm 10.67mm 10.92mm 11.35mm,
+        clip
+      ]{ARTORG-Logo.png}%
+    };
+    \draw[
+      densely dotted,
+      draw=black!20,
+      line width=0.55pt
+    ] ([xshift=3.2mm,yshift=-11.9mm]artorglogo.east)
+      -- ([xshift=3.2mm,yshift=11.9mm]artorglogo.east);
+    \node[inner sep=0pt,anchor=west] at ([xshift=6.4mm]artorglogo.east) {%
+      \includegraphics[
+        height=28mm,
+        trim=14.14mm 5.00mm 16.76mm 17.27mm,
+        clip
+      ]{AIHN-Logo-Name.png}%
+    };
+  \end{tikzpicture}%
+}
+
+% -----------------------------------------------------------------------------
+% Body-page header/footer
+% -----------------------------------------------------------------------------
+\fancypagestyle{bodypage}{%
+  \fancyhf{}
+  \fancyhead[R]{%
+    \begin{minipage}[t]{10.2cm}
+      \raggedleft
+      \LogoLockup
+    \end{minipage}%
+  }
+  \fancyfoot[L]{\scriptsize \CourseName{} Report: \ReportTitle}
+  \fancyfoot[R]{\footnotesize \thepage/\pageref*{LastPage}}
+  \renewcommand{\headrulewidth}{0pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+}
+
+% Numbered section style similar to the original handout.
+\titleformat{\section}[hang]
+  {\large\bfseries}
+  {\makebox[0.9cm][l]{\thesection.}}
+  {0pt}
+  {}
+\titlespacing*{\section}{0pt}{0.8em}{0.3em}
+
+% Compact subsection style for project components.
+\titleformat{\subsection}[hang]
+  {\normalsize\bfseries}
+  {\thesubsection}
+  {0.55em}
+  {}
+\titlespacing*{\subsection}{0pt}{0.15em}{0.25em}
+
+% Project subsections are deliberately unbreakable: if the whole block does
+% not fit in the remaining space, LaTeX moves it to the next page.
+\newenvironment{projectsubsection}[1]{%
+  \par\medskip\noindent
+  \begin{minipage}{\linewidth}%
+  \subsection{#1}%
+}{%
+  \end{minipage}%
+  \par\medskip
+}
+
+\setlist[itemize]{leftmargin=1.55cm,itemsep=0pt,topsep=0.15em,parsep=0pt}
+\setlist[itemize,2]{leftmargin=1.25cm,label=\textopenbullet}
+\setlist[enumerate]{leftmargin=1.55cm,itemsep=0pt,topsep=0.1em,parsep=0pt}
+\setlist[enumerate,2]{leftmargin=1.25cm,label=\alph*.}
+
+% Short placeholder text used throughout this template.
+\newcommand{\LoremShort}{Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.}
+\newcommand{\LoremLong}{Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.}
+
+\begin{document}
+
+% =============================================================================
+% Title page
+% =============================================================================
+\thispagestyle{empty}
+\newgeometry{top=16mm,bottom=18mm,left=27mm,right=24mm}
+
+\begin{flushright}
+  \begin{minipage}{0.72\textwidth}
+    \raggedleft
+    \LogoLockup
+  \end{minipage}
+\end{flushright}
+
+\vspace{36mm}
+
+{\LARGE\bfseries \CourseName \par}
+\vspace{8mm}
+{\LARGE\bfseries Project Report\par}
+
+\vspace{14mm}
+
+\noindent
+\begin{tabularx}{\textwidth}{|>{\bfseries}p{3.2cm}|X|}
+\hline
+Title & \textbf{[Title]} \\ \hline
+Group Member(s) & [Member 1] \\
+& [Member 2] \\
+& [Member 3] \\ \hline
+\end{tabularx}
+
+\vspace{4mm}
+\begin{flushright}
+  \ProjectDate
+\end{flushright}
+
+\clearpage
+\restoregeometry
+\pagestyle{bodypage}
+\setcounter{page}{2}
+
+% =============================================================================
+% Student project report template
+% =============================================================================
+% Keep the section titles below. The lettered/roman-numbered lists describe
+% what should be covered in each section and may be removed from the final
+% submitted report once the corresponding content has been written.
+
+\section{Introduction}
+\begin{enumerate}[label=\alph*.,leftmargin=1.0cm]
+  \item State the aims and objectives of your project.
+  \item Explain its clinical or broader significance.
+\end{enumerate}
+
+\section{Related Work}
+\begin{enumerate}[label=\alph*.,leftmargin=1.0cm]
+  \item Discuss prior research relevant to your problem.
+  \item Position your work within the broader context.
+\end{enumerate}
+
+\section{Methods}
+\begin{enumerate}[label=\alph*.,leftmargin=1.0cm]
+  \item Describe the dataset(s) used and preprocessing steps.
+  \item Detail your methodology and implementation.
+  \item (Optional) Include a figure summarizing the workflow or architecture.
+\end{enumerate}
+
+\section{Results}
+\begin{enumerate}[label=\alph*.,leftmargin=1.0cm]
+  \item Present results using clear graphs, tables, or figures.
+  \item Provide commentary:
+    \begin{enumerate}[label=\roman*.,leftmargin=1.0cm]
+      \item Are results statistically significant?
+      \item Do you observe interesting patterns or trends?
+    \end{enumerate}
+\end{enumerate}
+
+\section{Discussion}
+\begin{enumerate}[label=\alph*.,leftmargin=1.0cm]
+  \item Relate your findings to the initial problem statement.
+  \item Do they support your hypothesis?
+  \item What insights do they offer into clinical practice, disease understanding, or health outcomes?
+  \item Acknowledge limitations and suggest directions for future work.
+\end{enumerate}
+
+\section{Conclusion}
+\begin{enumerate}[label=\alph*.,leftmargin=1.0cm]
+  \item Summarize the key findings and their implications.
+\end{enumerate}
+
+
+% =============================================================================
+% LaTeX quick-reference examples
+% =============================================================================
+\clearpage
+\section*{LaTeX Examples}
+
+The examples on the following pages demonstrate common elements that can be
+copied and adapted when writing the report. Replace the placeholder images,
+text, captions, and labels with your own content.
+
+\subsection*{Single figure}
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.62\textwidth]{example-image-a}
+  \caption{Example of a single figure. Captions should briefly explain what the figure shows.}
+  \label{fig:single-example}
+\end{figure}
+
+Refer to the figure in the text using \verb|Figure~\ref{fig:single-example}|.
+
+\subsection*{Two figures side by side}
+\begin{figure}[h]
+  \centering
+  \begin{subfigure}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{example-image-a}
+    \caption{First example image.}
+    \label{fig:pair-a}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{example-image-b}
+    \caption{Second example image.}
+    \label{fig:pair-b}
+  \end{subfigure}
+  \caption{Example of two related figures presented side by side.}
+  \label{fig:pair-example}
+\end{figure}
+
+\clearpage
+\subsection*{Table}
+\begin{table}[h]
+  \centering
+  \begin{tabular}{lrr}
+    \toprule
+    Method & Metric 1 & Metric 2 \\
+    \midrule
+    Baseline & 0.72 & 0.64 \\
+    Model A  & 0.81 & 0.75 \\
+    Model B  & 0.84 & 0.78 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Example results table.}
+  \label{tab:example-results}
+\end{table}
+
+Refer to the table using \verb|Table~\ref{tab:example-results}|.
+
+\subsection*{Bullet lists}
+\begin{itemize}
+  \item First main point.
+  \item Second main point.
+    \begin{itemize}
+      \item Supporting point.
+      \item Another supporting point.
+    \end{itemize}
+  \item Third main point.
+\end{itemize}
+
+\subsection*{Numbered and Roman-numbered lists}
+\begin{enumerate}
+  \item First step.
+  \item Second step.
+    \begin{enumerate}[label=\roman*.]
+      \item First sub-step.
+      \item Second sub-step.
+    \end{enumerate}
+  \item Third step.
+\end{enumerate}
+
+\subsection*{Equation}
+A displayed equation can be written and referenced as follows:
+\begin{equation}
+  y = \beta_0 + \beta_1 x + \varepsilon
+  \label{eq:example-model}
+\end{equation}
+Use \verb|Equation~\ref{eq:example-model}| to reference it in the text.
+
+\subsection*{Useful text formatting}
+Use \textbf{bold text} for emphasis, \emph{italic text} for terms or titles where appropriate,
+and \texttt{monospace text} for code, file names, commands, or variable names.
+
+% =============================================================================
+% References example
+% =============================================================================
+\clearpage
+\section*{References}
+
+Use one consistent reference style throughout the report. The examples below
+show a numbered IEEE-style format for a journal article and a conference paper.
+
+\begin{enumerate}[label={[\arabic*]},leftmargin=9mm]
+  \item J. Doe and A. Smith, ``Example journal article title,'' \emph{Journal Name}, vol. 12, no. 3, pp. 123--130, 2026.
+  \item A. Author, B. Author, and C. Author, ``Example conference paper title,'' in \emph{Proceedings of the Example Conference}, Bern, Switzerland, 2026, pp. 45--50.
+\end{enumerate}
+
+\end{document}
