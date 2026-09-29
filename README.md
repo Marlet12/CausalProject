@@ -19,3 +19,31 @@ steps for setup
 ## Reproducing the results
 steps for reproducing results
 
+---
+# Notes for during project (to be delted before submission)
+
+## Approximate steps of project
+
+| #   | Step                      | What it involves                                                                                                                                                                                                                                                                  | Person                       | Approx. deadline                                |
+| --- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | ----------------------------------------------- |
+| 0   | Literature research       | Read the five reference papers first, then method assumptions (PC/GES/LiNGAM, back-door adjustment, DoWhy), Pima data handling and diabetes background. Save PDFs in `literature/`, keep a shared reference list and short notes per paper. Can happen parallel to steps 1-2.     | split papers among all of us | Mid Oct? (main pass), then ongoing              |
+| 1   | Pima data preprocessing   | Inspect the dataset for missing or invalid values, choose and justify a missing-data strategy, and record the preprocessing steps and the final number of observations. Note any preprocessing the discovery methods' assumptions require (variable types, binary `Outcome`).     |                              | Middle of Oct?                                  |
+| 2   | Synthetic dataset         | Create a small dataset (3-5 variables) with a known causal graph: at least one treatment, one outcome and one confounder. Keep the true causal effects for later checks. Use a fixed random seed.                                                                                 |                              | end of Oct?                                     |
+| 3   | Causal discovery          | Apply two discovery algorithms to both datasets. Visualise the graphs and compare adjacencies, orientations, sparsity and assumptions. Synthetic: compare with the ground truth. Pima: compare the two graphs and treat them as hypotheses. Write interpretation notes as you go. |                              | early Nov?                                      |
+| 4   | Causal effect estimation  | Choose one graph per dataset and justify it. Pima: pick 3 treatments and define a contrast for each. Identify and justify an adjustment set per treatment-outcome pair, then estimate the ATE. Synthetic: check the estimate against the true effect.                             |                              | Mid Nov?                                        |
+| 5   | Interpretation and report | Interpret the Pima ATEs (direction, size, plausibility). Discuss the assumptions needed for a causal reading and the limits of the dataset. Write the report (max 9 pages) and finish the README with reproduction steps.                                                         | Split among all of us        | End of nov?<br>with actual deadline being 6.Dec |
+| 6   | Presentation              | Prepare the slides (15 min + 5 min Q&A), highlighting each person's contribution. Hand-in: ZIP with report PDF, repo link and slides, submitted by one member.                                                                                                                    | Split among all of us        | 6 Dec                                           |
+
+## Possible TA checkpoints
+The TAs suggested checking in 2-3 times so here are some possible point where it makes sense to get feedback so we dont get off track
+
+1. **After steps 0-2 (late Oct): data decisions**
+   - Is our missing-data strategy for Pima reasonable (handling of impossible zeros, dropping vs. imputing)?
+   - Is the synthetic graph adequate (variables, confounder, effect sizes)?
+2. **After step 3, before step 4 (early to mid Nov): method and question choices**
+   - Are the two discovery algorithms suitable for our variable types?
+   - Which graph do we plan to use for effect estimation, and is that choice justified?
+   - Are our three treatment-outcome questions and contrasts sensible?
+3. **After step 4, before writing up (late Nov): results and report plan**
+   - Does the synthetic ATE match the known effect? Do the preliminary Pima ATEs look plausible?
+   - Is our outline for interpretation and limitations at the right level for 9 pages?
