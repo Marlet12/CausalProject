@@ -1,3 +1,9 @@
 # src
 
-All code goes here. Probably in some subfolder, tbd
+| File | What it does |
+|---|---|
+| `synthetic_data_generator.py` | Generates the synthetic dataset (seeded) and its causal graph, written to `data/` |
+| `synthetic_data_analysis.ipynb` | Explores the synthetic dataset: distributions and relationships |
+| `pima_data_exploration.ipynb` | Explores the raw Pima data, handles missing values, and writes `data/pima-cleaned.csv` and figures to `report/figures/` |
+
+Run scripts from the project root and notebooks with the `causal-project` kernel (see the main README for setup).
