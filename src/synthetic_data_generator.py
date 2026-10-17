@@ -11,14 +11,15 @@ def generate_synthetic_data(n_samples=1000, random_state=42, return_model=False)
     np.random.seed(random_state)
 
     # Deliberately artificial causal equations. DoWhy builds the DAG.
+    # Absurd confounder: pregnancies cause both age and insulin.
     # Parent expressions use the same rounding and bounds as the output below.
     model = gcm.create_causal_model_from_equations("""
-        age = randint(low=1, high=101)
+        age = 20 + 3 * preg + norm(loc=0, scale=5)
         pedi = uniform(loc=0.05, scale=2.45)
         preg = randint(low=0, high=21)
         skin = 5 + 3 * preg + norm(loc=0, scale=3)
         mass = 60 - 0.5 * clip(rint(skin), 5, 80) + norm(loc=0, scale=2)
-        insulin = 10 + 8 * age + norm(loc=0, scale=20)
+        insulin = 10 + 8 * clip(rint(age), 1, 100) + 8 * preg + norm(loc=0, scale=20)
         plas = 40 + 2 * round(clip(mass, 12, 65), 1) + 0.05 * clip(rint(insulin), 5, 900) + 5 * round(pedi, 3) + norm(loc=0, scale=10)
         diabetes = 0.1 * (clip(rint(plas), 40, 300) - 150) + logistic(loc=0, scale=1)
         pres = 55 + 40 * (diabetes > 0) + norm(loc=0, scale=4)
