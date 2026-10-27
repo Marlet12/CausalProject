@@ -19,6 +19,8 @@ pip install -r requirements.txt
 python -m ipykernel install --user --name causal-project --display-name "causal-project"
 ```
 
+Drawing the causal graphs also needs [Graphviz](https://graphviz.org/download/), which is installed separately (not via pip).
+
 In VS Code or Jupyter, select the `causal-project` kernel to run the notebooks. Run scripts from the project root, since they use paths like `./data/...`.
 
 ## Data
@@ -41,6 +43,7 @@ The notebooks are run top to bottom with the `causal-project` kernel, in this or
 2. Causal discovery (`src/discovery/`)
    - `PC_peter_clark.ipynb` runs the PC algorithm on both datasets and compares the synthetic result with the known graph.
    - `assumption_checks.ipynb` checks the method assumptions on the data and chooses the second discovery method (FCI).
+   - `FCI_fast_causal_inference.ipynb` runs FCI on both datasets, compares the synthetic result with the known graph, and adds background knowledge for Pima.
 
 ---
 # Notes for during project (to be deleted before submission)
