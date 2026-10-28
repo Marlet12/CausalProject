@@ -41,7 +41,7 @@ The notebooks are run top to bottom with the `causal-project` kernel, in this or
    - `pima_data_exploration.ipynb` explores the Pima data, handles the missing values, and writes `data/pima-cleaned.csv` and the figures in `report/figures/`.
    - `synthetic_data_analysis.ipynb` explores the synthetic data.
 2. Causal discovery (`src/discovery/`)
-   - `PC_peter_clark.ipynb` runs the PC algorithm on both datasets and compares the synthetic result with the known graph.
+   - `PC_peter_clark.ipynb` runs the PC algorithm on both datasets, compares the synthetic result with the known graph, and adds background knowledge for Pima.
    - `assumption_checks.ipynb` checks the method assumptions on the data and chooses the second discovery method (FCI).
    - `FCI_fast_causal_inference.ipynb` runs FCI on both datasets, compares the synthetic result with the known graph, and adds background knowledge for Pima.
 

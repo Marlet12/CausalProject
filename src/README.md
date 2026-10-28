@@ -12,7 +12,7 @@
 
 | File | What it does |
 |---|---|
-| `PC_peter_clark.ipynb` | Runs PC on both datasets and compares the synthetic result with the known graph |
+| `PC_peter_clark.ipynb` | Runs PC on both datasets, compares the synthetic result with the known graph, and adds background knowledge for Pima |
 | `assumption_checks.ipynb` | Checks the method assumptions on the data and chooses the second discovery method (FCI) |
 | `FCI_fast_causal_inference.ipynb` | Runs FCI on both datasets, compares the synthetic result with the known graph, and adds background knowledge for Pima |
 
