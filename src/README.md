@@ -16,4 +16,10 @@
 | `assumption_checks.ipynb` | Checks the method assumptions on the data and chooses the second discovery method (FCI) |
 | `FCI_fast_causal_inference.ipynb` | Runs FCI on both datasets, compares the synthetic result with the known graph, and adds background knowledge for Pima |
 
+## `estimation/`
+
+| File | What it does |
+|---|---|
+| `effect_estimation.ipynb` | Estimates average treatment effects with DoWhy: BMI on glucose (synthetic, checked against the true effect) and glucose, age and BMI on diabetes (Pima) |
+
 Run scripts from the project root and notebooks with the `causal-project` kernel (see the main README for setup).
