@@ -43,8 +43,8 @@ The notebooks are run top to bottom with the `causal-project` kernel, in this or
 2. Causal discovery (`src/discovery/`)
    - `PC_peter_clark.ipynb` runs the PC algorithm on both datasets, compares the synthetic result with the known graph, and adds background knowledge for Pima.
    - `assumption_checks.ipynb` checks the method assumptions on the data and chooses the second discovery method (FCI).
-   - `FCI_fast_causal_inference.ipynb` runs FCI on both datasets, compares the synthetic result with the known graph, and adds background knowledge for Pima.
+   - `FCI_fast_causal_inference.ipynb` runs FCI on both datasets, compares the synthetic result with the known graph, and adds background knowledge for Pima, plus one less certain extra rule as an experiment.
 3. Effect estimation (`src/estimation/`)
-   - `effect_estimation.ipynb` estimates average treatment effects with DoWhy: BMI on glucose for the synthetic data (checked against the true effect), and glucose, age and BMI on diabetes for Pima.
+   - `effect_estimation.ipynb` estimates average treatment effects with DoWhy: BMI on glucose for the synthetic data (checked against the true effect), and glucose, age and BMI on diabetes for Pima, with BMI also re-estimated on the graph with the extra rule.
 
 The notebooks save their figures for the report to `report/figures/`.
