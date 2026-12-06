@@ -1,12 +1,12 @@
 # data
 
-This dataset describes the medical records for Pima Indians and whether or not each patient will have an onset of diabetes within ve years.
+This dataset describes the medical records for Pima Indians and whether or not each patient will have an onset of diabetes within five years.
 
 Fields description follow:
 
 preg = Number of times pregnant
 
-plas = Plasma glucose concentration a 2 hours in an oral glucose tolerance test
+plas = Plasma glucose concentration 2 hours in an oral glucose tolerance test
 
 pres = Diastolic blood pressure (mm Hg)
 

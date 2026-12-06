@@ -2,12 +2,12 @@
 Course project for Data Driven Diabetes Management (Fall 2026)
 
 Team members:
-- Maria Letizia Jannibelli 18-754-101
-- Jun Keschubay aka Kseniia Kishubaieva 22-851-992
-- 
+- Maria Letizia Jannibelli
+- Jun Keschubay (Kseniia Kishubaieva)
+- Valerija Vanja Popović
 
 
-See Task description: `docs/project_description.pdf`.
+See the task description in `docs/project_description.pdf`.
 
 ## Setup
 The project uses Python 3.12. From the project root:
@@ -19,9 +19,9 @@ pip install -r requirements.txt
 python -m ipykernel install --user --name causal-project --display-name "causal-project"
 ```
 
-Drawing the causal graphs also needs [Graphviz](https://graphviz.org/download/), which is installed separately (not via pip).
+Drawing the causal graphs also needs [Graphviz](https://graphviz.org/download/), which is installed separately (not via pip): `brew install graphviz` on macOS, `sudo apt install graphviz` on Ubuntu, or the installer from the Graphviz website on Windows.
 
-In VS Code or Jupyter, select the `causal-project` kernel to run the notebooks. Run scripts from the project root, since they use paths like `./data/...`.
+Start Jupyter with `jupyter lab` (or open the notebooks in VS Code) and select the `causal-project` kernel. Run scripts from the project root, since they use paths like `./data/...`.
 
 ## Data
 - **Pima Indians Diabetes**:  https://www.kaggle.com/datasets/kumargh/pimaindiansdiabetescsv (the raw CSV is included as `data/pima-indians-diabetes.csv`)
@@ -47,4 +47,4 @@ The notebooks are run top to bottom with the `causal-project` kernel, in this or
 3. Effect estimation (`src/estimation/`)
    - `effect_estimation.ipynb` estimates average treatment effects with DoWhy: BMI on glucose for the synthetic data (checked against the true effect), and glucose, age and BMI on diabetes for Pima, with BMI also re-estimated on the graph with the extra rule.
 
-The notebooks save their figures for the report to `report/figures/`.
+The notebooks save their figures for the report to `report/figures/`. All random steps are seeded, so every run gives the same results; the full run takes about a minute.
